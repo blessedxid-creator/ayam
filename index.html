@@ -1,0 +1,1571 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Berkah Farm | Peternakan Ayam Petelur & Supplier Telur Segar</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Plus Jakarta Sans & Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap"
+        rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        heading: ['Plus Jakarta Sans', 'sans-serif'],
+                    },
+                    colors: {
+                        yolk: {
+                            50: '#FFFBEB',
+                            100: '#FEF3C7',
+                            200: '#FDE68A',
+                            300: '#FCD34D',
+                            400: '#FBBF24',
+                            500: '#F59E0B',
+                            600: '#D97706',
+                        },
+                        shell: {
+                            50: '#FDF8F6',
+                            100: '#F2E8E5',
+                            200: '#EADDD7',
+                            500: '#A16244',
+                            700: '#78442B',
+                            800: '#5C3320',
+                            900: '#3E2215',
+                        },
+                        pasture: {
+                            50: '#F0FDF4',
+                            100: '#DCFCE7',
+                            500: '#22C55E',
+                            600: '#16A34A',
+                            700: '#15803D',
+                            800: '#166534',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+
+<body class="bg-shell-50 text-shell-900 font-sans antialiased selection:bg-yolk-300 selection:text-shell-900">
+
+    <!-- ==================== NAVBAR ==================== -->
+    <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-shell-200 shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                <!-- Logo -->
+                <a href="#" class="flex items-center gap-3 group">
+                    <div
+                        class="w-11 h-11 rounded-2xl bg-gradient-to-br from-yolk-400 to-yolk-600 flex items-center justify-center text-white shadow-md group-hover:scale-105 transition-transform">
+                        <i data-lucide="egg" class="w-6 h-6 fill-white"></i>
+                    </div>
+                    <div>
+                        <span
+                            class="font-heading font-extrabold text-xl tracking-tight text-shell-900 block leading-none">BERKAH<span
+                                class="text-yolk-600">FARM</span></span>
+                        <span class="text-xs font-medium text-pasture-700 tracking-wider uppercase">Fresh Egg
+                            Producer</span>
+                    </div>
+                </a>
+
+                <!-- Desktop Navigation -->
+                <nav class="hidden md:flex items-center gap-8 text-sm font-semibold text-shell-700">
+                    <a href="#produk" class="hover:text-yolk-600 transition-colors">Katalog & Harga</a>
+                    <a href="#kalkulator" class="hover:text-yolk-600 transition-colors">Kalkulator Grosir</a>
+                    <a href="#produksi" class="hover:text-yolk-600 transition-colors">Transparansi Panen</a>
+                    <a href="#budidaya" class="hover:text-yolk-600 transition-colors">Sistem Kandang</a>
+                    <a href="#faq" class="hover:text-yolk-600 transition-colors">FAQ & Kontak</a>
+                </nav>
+
+                <!-- Cart & Mobile Menu Buttons -->
+                <div class="flex items-center gap-3">
+                    <button onclick="toggleCartDrawer()"
+                        class="relative p-2.5 rounded-xl bg-yolk-100 hover:bg-yolk-200 text-shell-900 transition-colors flex items-center gap-2 font-semibold text-sm">
+                        <i data-lucide="shopping-basket" class="w-5 h-5 text-yolk-600"></i>
+                        <span class="hidden sm:inline">Keranjang</span>
+                        <span id="cart-badge"
+                            class="bg-shell-800 text-white text-xs font-bold px-2 py-0.5 rounded-full">0</span>
+                    </button>
+
+                    <button onclick="toggleMobileMenu()"
+                        class="md:hidden p-2.5 rounded-xl border border-shell-200 text-shell-800 hover:bg-shell-100">
+                        <i data-lucide="menu" class="w-6 h-6"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Menu Dropdown -->
+        <div id="mobile-menu" class="hidden md:hidden bg-white border-b border-shell-200 px-4 pt-2 pb-6 space-y-2">
+            <a href="#produk" onclick="toggleMobileMenu()"
+                class="block py-2.5 px-3 rounded-xl font-semibold text-shell-800 hover:bg-yolk-50">Katalog & Harga</a>
+            <a href="#kalkulator" onclick="toggleMobileMenu()"
+                class="block py-2.5 px-3 rounded-xl font-semibold text-shell-800 hover:bg-yolk-50">Kalkulator Grosir</a>
+            <a href="#produksi" onclick="toggleMobileMenu()"
+                class="block py-2.5 px-3 rounded-xl font-semibold text-shell-800 hover:bg-yolk-50">Transparansi
+                Panen</a>
+            <a href="#budidaya" onclick="toggleMobileMenu()"
+                class="block py-2.5 px-3 rounded-xl font-semibold text-shell-800 hover:bg-yolk-50">Sistem Kandang</a>
+            <a href="#faq" onclick="toggleMobileMenu()"
+                class="block py-2.5 px-3 rounded-xl font-semibold text-shell-800 hover:bg-yolk-50">FAQ & Kontak</a>
+        </div>
+    </header>
+
+    <!-- ==================== 1. HERO SECTION ==================== -->
+    <section
+        class="relative overflow-hidden bg-gradient-to-b from-yolk-50 via-white to-shell-50 pt-10 pb-16 lg:pt-16 lg:pb-24">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+                <!-- Left Copy -->
+                <div class="lg:col-span-7 space-y-6">
+                    <div
+                        class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-pasture-100 text-pasture-800 text-xs sm:text-sm font-bold border border-pasture-500/20">
+                        <span class="w-2.5 h-2.5 rounded-full bg-pasture-600 animate-pulse"></span>
+                        Panen Pagi Ini Tersedia — Langsung dari Kandang ke Dapur Anda
+                    </div>
+
+                    <h1
+                        class="font-heading text-4xl sm:text-5xl lg:text-6xl font-extrabold text-shell-900 leading-[1.12] tracking-tight">
+                        Telur Ayam Segar <span
+                            class="text-transparent bg-clip-text bg-gradient-to-r from-yolk-600 to-shell-700">Kualitas
+                            Grade A</span> Tanpa Perantara.
+                    </h1>
+
+                    <p class="text-base sm:text-lg text-shell-700 max-w-2xl leading-relaxed">
+                        Dipanen setiap pagi pukul 06.00 WIB dari ayam petelur sehat yang diberi pakan alami bernutrisi
+                        tinggi. Cangkang tebal, kuning telur pekat, higienis, dan bebas residu antibiotik maupun bahan
+                        kimia berbahaya.
+                    </p>
+
+                    <!-- Trust Badges -->
+                    <div class="grid grid-cols-3 gap-3 sm:gap-4 pt-2 max-w-xl">
+                        <div class="bg-white p-3.5 rounded-2xl border border-shell-200 shadow-sm">
+                            <div
+                                class="w-8 h-8 rounded-lg bg-yolk-100 text-yolk-600 flex items-center justify-center mb-2">
+                                <i data-lucide="clock" class="w-4 h-4"></i>
+                            </div>
+                            <p class="font-heading font-bold text-sm text-shell-900">&lt; 24 Jam</p>
+                            <p class="text-xs text-shell-600">Usia panen kirim</p>
+                        </div>
+                        <div class="bg-white p-3.5 rounded-2xl border border-shell-200 shadow-sm">
+                            <div
+                                class="w-8 h-8 rounded-lg bg-pasture-100 text-pasture-700 flex items-center justify-center mb-2">
+                                <i data-lucide="shield-check" class="w-4 h-4"></i>
+                            </div>
+                            <p class="font-heading font-bold text-sm text-shell-900">100% Alami</p>
+                            <p class="text-xs text-shell-600">Bebas bahan kimia</p>
+                        </div>
+                        <div class="bg-white p-3.5 rounded-2xl border border-shell-200 shadow-sm">
+                            <div
+                                class="w-8 h-8 rounded-lg bg-shell-100 text-shell-700 flex items-center justify-center mb-2">
+                                <i data-lucide="truck" class="w-4 h-4"></i>
+                            </div>
+                            <p class="font-heading font-bold text-sm text-shell-900">Ecer & Grosir</p>
+                            <p class="text-xs text-shell-600">Siap suplai rutin</p>
+                        </div>
+                    </div>
+
+                    <!-- CTA Buttons -->
+                    <div class="flex flex-col sm:flex-row gap-4 pt-3">
+                        <a href="#kalkulator"
+                            class="inline-flex items-center justify-center gap-2 px-7 py-4 rounded-2xl bg-yolk-500 hover:bg-yolk-600 text-shell-900 font-heading font-bold text-base shadow-lg shadow-yolk-500/25 transition-all">
+                            <i data-lucide="calculator" class="w-5 h-5"></i>
+                            Hitung & Pesan Sekarang
+                        </a>
+                        <a href="#produk"
+                            class="inline-flex items-center justify-center gap-2 px-7 py-4 rounded-2xl bg-white hover:bg-shell-100 text-shell-900 border border-shell-300 font-heading font-bold text-base transition-all">
+                            Lihat Daftar Harga
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Right Visual Card -->
+                <div class="lg:col-span-5">
+                    <div class="relative bg-white p-5 sm:p-6 rounded-3xl border border-shell-200 shadow-xl">
+                        <!-- Generated Farm Illustration / Photo with Fallback -->
+                        <div class="relative rounded-2xl overflow-hidden aspect-[4/3] bg-yolk-100">
+                            <img src="https://images.unsplash.com/photo-1582722872445-44dc5f7e3c8f?auto=format&fit=crop&w=900&q=80"
+                                onerror="this.src='https://placehold.co/800x600/FDE68A/5C3320?text=Telur+Segar+Berkah+Farm'"
+                                alt="Telur Ayam Segar Berkualitas" class="w-full h-full object-cover">
+                            <div
+                                class="absolute top-3 left-3 bg-white/95 backdrop-blur px-3.5 py-1.5 rounded-full text-xs font-bold text-shell-900 shadow flex items-center gap-1.5">
+                                <i data-lucide="award" class="w-4 h-4 text-yolk-600"></i>
+                                Sortir Otomatis & Higienis
+                            </div>
+                        </div>
+
+                        <!-- Live Price Ticker Mini Card -->
+                        <div
+                            class="mt-5 p-4 rounded-2xl bg-shell-50 border border-shell-200 flex items-center justify-between">
+                            <div>
+                                <span class="text-xs font-semibold uppercase tracking-wider text-shell-500">Harga
+                                    Kandang Hari Ini</span>
+                                <div class="flex items-baseline gap-2 mt-0.5">
+                                    <span class="font-heading text-2xl font-extrabold text-shell-900">Rp 26.500</span>
+                                    <span class="text-sm font-medium text-shell-600">/ kg (Telur Ras)</span>
+                                </div>
+                            </div>
+                            <span class="px-3 py-1 rounded-full bg-pasture-100 text-pasture-800 text-xs font-bold">
+                                Stok Melimpah
+                            </span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== 5. DASHBOARD TRANSPARANSI PRODUKSI HARIAN ==================== -->
+    <section id="produksi" class="py-16 bg-white border-y border-shell-200">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row md:items-end justify-between mb-10 gap-4">
+                <div>
+                    <span
+                        class="text-xs font-bold uppercase tracking-widest text-pasture-700 bg-pasture-50 px-3 py-1.5 rounded-full border border-pasture-200">Live
+                        Farm Transparency</span>
+                    <h2 class="font-heading text-3xl sm:text-4xl font-extrabold text-shell-900 mt-3">Dashboard Produksi
+                        & Stok Harian</h2>
+                    <p class="text-shell-600 mt-2 max-w-2xl">Pantau langsung hasil panen telur harian kami, tingkat
+                        kesegaran, dan sisa kuota pemesanan untuk pengiriman hari ini.</p>
+                </div>
+
+                <!-- Interactive Filter by House/Kandang -->
+                <div class="flex items-center gap-2 bg-shell-100 p-1.5 rounded-2xl self-start">
+                    <button onclick="updateProductionView('all')" id="btn-house-all"
+                        class="house-tab px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-white text-shell-900 shadow-sm transition-all">Semua
+                        Kandang</button>
+                    <button onclick="updateProductionView('closed')" id="btn-house-closed"
+                        class="house-tab px-4 py-2 rounded-xl text-xs sm:text-sm font-bold text-shell-600 hover:text-shell-900 transition-all">Closed
+                        House A</button>
+                    <button onclick="updateProductionView('omega')" id="btn-house-omega"
+                        class="house-tab px-4 py-2 rounded-xl text-xs sm:text-sm font-bold text-shell-600 hover:text-shell-900 transition-all">Unit
+                        Omega-3</button>
+                </div>
+            </div>
+
+            <!-- 4 KPI Cards -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 mb-8">
+                <div class="p-6 rounded-3xl bg-yolk-50 border border-yolk-200">
+                    <div class="flex items-center justify-between mb-4">
+                        <span class="text-sm font-semibold text-shell-700">Total Panen Pagi Ini</span>
+                        <div class="w-10 h-10 rounded-xl bg-yolk-200 text-yolk-700 flex items-center justify-center">
+                            <i data-lucide="egg" class="w-5 h-5"></i>
+                        </div>
+                    </div>
+                    <p id="stat-harvest" class="font-heading text-3xl font-extrabold text-shell-900">18.450 <span
+                            class="text-base font-semibold text-shell-600">Butir</span></p>
+                    <p id="stat-harvest-kg" class="text-xs font-semibold text-pasture-700 mt-2 flex items-center gap-1">
+                        <i data-lucide="trending-up" class="w-3.5 h-3.5"></i> Setara ± 1.153 Kg (Hen Day 92.4%)
+                    </p>
+                </div>
+
+                <div class="p-6 rounded-3xl bg-pasture-50 border border-pasture-200">
+                    <div class="flex items-center justify-between mb-4">
+                        <span class="text-sm font-semibold text-shell-700">Stok Siap Kirim</span>
+                        <div
+                            class="w-10 h-10 rounded-xl bg-pasture-200 text-pasture-800 flex items-center justify-center">
+                            <i data-lucide="package-check" class="w-5 h-5"></i>
+                        </div>
+                    </div>
+                    <p id="stat-stock" class="font-heading text-3xl font-extrabold text-shell-900">680 <span
+                            class="text-base font-semibold text-shell-600">Kg</span></p>
+                    <div class="w-full bg-pasture-200 rounded-full h-2 mt-3">
+                        <div id="stat-stock-bar" class="bg-pasture-600 h-2 rounded-full transition-all duration-500"
+                            style="width: 68%"></div>
+                    </div>
+                </div>
+
+                <div class="p-6 rounded-3xl bg-shell-50 border border-shell-200">
+                    <div class="flex items-center justify-between mb-4">
+                        <span class="text-sm font-semibold text-shell-700">Indeks Kesegaran (HU)</span>
+                        <div class="w-10 h-10 rounded-xl bg-shell-200 text-shell-800 flex items-center justify-center">
+                            <i data-lucide="sparkles" class="w-5 h-5"></i>
+                        </div>
+                    </div>
+                    <p id="stat-haugh" class="font-heading text-3xl font-extrabold text-shell-900">94.5 <span
+                            class="text-base font-semibold text-pasture-700">Grade AA</span></p>
+                    <p class="text-xs text-shell-600 mt-2">Standar Haugh Unit &gt; 72 (Sangat Kental)</p>
+                </div>
+
+                <div class="p-6 rounded-3xl bg-white border border-shell-200 shadow-sm">
+                    <div class="flex items-center justify-between mb-4">
+                        <span class="text-sm font-semibold text-shell-700">Suhu & Kelembapan</span>
+                        <div class="w-10 h-10 rounded-xl bg-blue-100 text-blue-700 flex items-center justify-center">
+                            <i data-lucide="thermometer" class="w-5 h-5"></i>
+                        </div>
+                    </div>
+                    <p id="stat-temp" class="font-heading text-3xl font-extrabold text-shell-900">24.5°C <span
+                            class="text-base font-semibold text-shell-600">/ 62%</span></p>
+                    <p class="text-xs text-shell-600 mt-2">Gudang Pendingin & Sortir Steril</p>
+                </div>
+            </div>
+
+            <!-- Interactive 7-Day Production Bar Visualization -->
+            <div class="bg-shell-50 rounded-3xl p-6 sm:p-8 border border-shell-200">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-6">
+                    <div>
+                        <h3 class="font-heading font-bold text-lg text-shell-900">Grafik Panen 7 Hari Terakhir (dalam
+                            Kg)</h3>
+                        <p class="text-xs text-shell-600">Klik batang grafik untuk melihat detail catatan panen harian
+                        </p>
+                    </div>
+                    <div id="chart-selected-info"
+                        class="text-xs font-bold px-3.5 py-2 rounded-xl bg-white border border-shell-200 text-shell-800">
+                        Hari Ini: 1.153 Kg (Kualitas Sortir Lolos 99.1%)
+                    </div>
+                </div>
+
+                <div id="production-chart" class="grid grid-cols-7 gap-2 sm:gap-4 items-end h-44 pt-4">
+                    <!-- Rendered dynamically via JS -->
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== 2. KATALOG PRODUK & PAKET PEMBELIAN ==================== -->
+    <section id="produk" class="py-16 lg:py-24 bg-shell-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-12">
+                <span
+                    class="text-xs font-bold uppercase tracking-widest text-yolk-600 bg-yolk-100 px-3 py-1.5 rounded-full">Katalog
+                    Produk Segar</span>
+                <h2 class="font-heading text-3xl sm:text-4xl font-extrabold text-shell-900 mt-3">Pilihan Telur Segar &
+                    Paket Usaha</h2>
+                <p class="text-shell-600 mt-3">Tersedia pembelian eceran untuk kebutuhan dapur rumah tangga, kemasan
+                    tray (30 butir), hingga partai besar/peti untuk warung makan, toko kue, dan restoran.</p>
+            </div>
+
+            <!-- Category Filter Pills -->
+            <div class="flex flex-wrap justify-center gap-2 sm:gap-3 mb-10">
+                <button onclick="filterProducts('all')"
+                    class="prod-filter active px-5 py-2.5 rounded-full text-sm font-bold bg-shell-900 text-white transition-all">Semua
+                    Varian</button>
+                <button onclick="filterProducts('negeri')"
+                    class="prod-filter px-5 py-2.5 rounded-full text-sm font-bold bg-white text-shell-700 border border-shell-200 hover:bg-yolk-50 transition-all">Telur
+                    Ayam Negeri</button>
+                <button onclick="filterProducts('omega')"
+                    class="prod-filter px-5 py-2.5 rounded-full text-sm font-bold bg-white text-shell-700 border border-shell-200 hover:bg-yolk-50 transition-all">Telur
+                    Omega-3</button>
+                <button onclick="filterProducts('kampung')"
+                    class="prod-filter px-5 py-2.5 rounded-full text-sm font-bold bg-white text-shell-700 border border-shell-200 hover:bg-yolk-50 transition-all">Telur
+                    Ayam Kampung</button>
+                <button onclick="filterProducts('grosir')"
+                    class="prod-filter px-5 py-2.5 rounded-full text-sm font-bold bg-white text-shell-700 border border-shell-200 hover:bg-yolk-50 transition-all">Paket
+                    Grosir Usaha</button>
+            </div>
+
+            <!-- Product Grid -->
+            <div id="product-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8">
+                <!-- Populated by JavaScript -->
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== 3. KALKULATOR ESTIMASI & PEMESANAN INTERAKTIF ==================== -->
+    <section id="kalkulator"
+        class="py-16 lg:py-24 bg-gradient-to-br from-shell-900 via-shell-800 to-shell-900 text-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-12">
+                <span
+                    class="text-xs font-bold uppercase tracking-widest text-yolk-400 bg-white/10 px-3.5 py-1.5 rounded-full">Simulasi
+                    Harga & Diskon Grosir</span>
+                <h2 class="font-heading text-3xl sm:text-4xl font-extrabold mt-3">Kalkulator Estimasi Pesanan Telur</h2>
+                <p class="text-shell-200 mt-3">Hitung otomatis kebutuhan telur untuk rumah tangga, acara hajatan, atau
+                    stok toko Anda. Pembelian grosir otomatis mendapatkan potongan harga khusus!</p>
+            </div>
+
+            <div class="grid lg:grid-cols-12 gap-8 items-start">
+                <!-- Left Form Controls -->
+                <div class="lg:col-span-7 bg-white text-shell-900 rounded-3xl p-6 sm:p-8 shadow-2xl space-y-6">
+                    <!-- Step 1: Pilih Jenis Telur -->
+                    <div>
+                        <label class="block text-sm font-bold text-shell-800 mb-3">1. Pilih Jenis Telur</label>
+                        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3" id="calc-type-group">
+                            <button type="button" onclick="selectCalcType('negeri')" data-type="negeri"
+                                class="calc-type-btn p-4 rounded-2xl border-2 border-yolk-500 bg-yolk-50 text-left transition-all">
+                                <span class="block font-heading font-bold text-sm text-shell-900">Ayam Negeri Grade
+                                    A</span>
+                                <span class="text-xs text-shell-600 mt-1 block">Rp 26.500 / kg</span>
+                            </button>
+                            <button type="button" onclick="selectCalcType('omega')" data-type="omega"
+                                class="calc-type-btn p-4 rounded-2xl border-2 border-shell-200 hover:border-yolk-300 text-left transition-all">
+                                <span class="block font-heading font-bold text-sm text-shell-900">Telur Omega-3</span>
+                                <span class="text-xs text-shell-600 mt-1 block">Rp 34.000 / kg</span>
+                            </button>
+                            <button type="button" onclick="selectCalcType('kampung')" data-type="kampung"
+                                class="calc-type-btn p-4 rounded-2xl border-2 border-shell-200 hover:border-yolk-300 text-left transition-all">
+                                <span class="block font-heading font-bold text-sm text-shell-900">Ayam Kampung
+                                    Asli</span>
+                                <span class="text-xs text-shell-600 mt-1 block">Rp 52.000 / kg</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Step 2: Pilih Satuan Kemasan -->
+                    <div>
+                        <label class="block text-sm font-bold text-shell-800 mb-3">2. Pilih Satuan Pembelian</label>
+                        <div class="grid grid-cols-3 gap-3" id="calc-unit-group">
+                            <button type="button" onclick="selectCalcUnit('kg')" data-unit="kg"
+                                class="calc-unit-btn p-3.5 rounded-2xl border-2 border-yolk-500 bg-yolk-50 text-center transition-all">
+                                <span class="block font-heading font-bold text-sm">Per Kilogram</span>
+                                <span class="text-xs text-shell-600">± 16 butir</span>
+                            </button>
+                            <button type="button" onclick="selectCalcUnit('tray')" data-unit="tray"
+                                class="calc-unit-btn p-3.5 rounded-2xl border-2 border-shell-200 hover:border-yolk-300 text-center transition-all">
+                                <span class="block font-heading font-bold text-sm">Per Tray</span>
+                                <span class="text-xs text-shell-600">30 butir (± 1,85 kg)</span>
+                            </button>
+                            <button type="button" onclick="selectCalcUnit('peti')" data-unit="peti"
+                                class="calc-unit-btn p-3.5 rounded-2xl border-2 border-shell-200 hover:border-yolk-300 text-center transition-all">
+                                <span class="block font-heading font-bold text-sm">Per Peti Kayu</span>
+                                <span class="text-xs text-shell-600">15 kg (± 240 butir)</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Step 3: Jumlah Pesanan -->
+                    <div>
+                        <div class="flex justify-between items-center mb-2">
+                            <label for="calc-qty" class="text-sm font-bold text-shell-800">3. Jumlah Pesanan (<span
+                                    id="calc-unit-label">Kg</span>)</label>
+                            <span class="text-xs font-semibold text-pasture-700 bg-pasture-50 px-2.5 py-1 rounded-lg">
+                                Diskon Grosir mulai 15 Kg (5%) & 50 Kg (10%)
+                            </span>
+                        </div>
+                        <div class="flex items-center gap-4">
+                            <button type="button" onclick="adjustCalcQty(-1)"
+                                class="w-12 h-12 rounded-2xl bg-shell-100 hover:bg-shell-200 font-bold text-xl flex items-center justify-center text-shell-900">-</button>
+                            <input type="number" id="calc-qty" value="10" min="1" max="1000"
+                                oninput="recalculateEstimate()"
+                                class="w-full h-12 text-center font-heading font-extrabold text-xl rounded-2xl border-2 border-shell-200 focus:border-yolk-500 focus:outline-none">
+                            <button type="button" onclick="adjustCalcQty(1)"
+                                class="w-12 h-12 rounded-2xl bg-shell-100 hover:bg-shell-200 font-bold text-xl flex items-center justify-center text-shell-900">+</button>
+                        </div>
+                        <!-- Quick preset buttons -->
+                        <div class="flex flex-wrap gap-2 mt-3">
+                            <button type="button" onclick="setCalcQty(2)"
+                                class="text-xs font-semibold px-3 py-1.5 rounded-lg bg-shell-100 hover:bg-yolk-100 text-shell-700">2
+                                (Rumah Tangga)</button>
+                            <button type="button" onclick="setCalcQty(10)"
+                                class="text-xs font-semibold px-3 py-1.5 rounded-lg bg-shell-100 hover:bg-yolk-100 text-shell-700">10
+                                (Toko Kue)</button>
+                            <button type="button" onclick="setCalcQty(25)"
+                                class="text-xs font-semibold px-3 py-1.5 rounded-lg bg-shell-100 hover:bg-yolk-100 text-shell-700">25
+                                (Warung/Katering)</button>
+                            <button type="button" onclick="setCalcQty(60)"
+                                class="text-xs font-semibold px-3 py-1.5 rounded-lg bg-shell-100 hover:bg-yolk-100 text-shell-700">60
+                                (Agen/Grosir)</button>
+                        </div>
+                    </div>
+
+                    <!-- Tier Progress Indicator -->
+                    <div class="p-4 rounded-2xl bg-yolk-50 border border-yolk-200">
+                        <div class="flex justify-between text-xs font-bold mb-1.5">
+                            <span id="discount-tier-text" class="text-shell-800">Tambah 5 kg lagi untuk dapat Diskon
+                                Grosir 5%!</span>
+                            <span id="discount-percent-badge" class="text-yolk-700">0% Diskon</span>
+                        </div>
+                        <div class="w-full bg-yolk-200 rounded-full h-2">
+                            <div id="discount-progress-bar"
+                                class="bg-yolk-500 h-2 rounded-full transition-all duration-300" style="width: 20%">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Live Summary Box -->
+                <div
+                    class="lg:col-span-5 bg-white/10 backdrop-blur-md border border-white/15 rounded-3xl p-6 sm:p-8 space-y-6">
+                    <div class="flex items-center justify-between border-b border-white/15 pb-4">
+                        <h3 class="font-heading font-bold text-xl">Rincian Estimasi</h3>
+                        <span class="px-3 py-1 rounded-full bg-yolk-500 text-shell-900 text-xs font-extrabold">Harga
+                            Kandang</span>
+                    </div>
+
+                    <div class="space-y-3.5 text-sm">
+                        <div class="flex justify-between">
+                            <span class="text-shell-200">Produk Dipilih</span>
+                            <span id="res-product-name" class="font-bold text-white text-right">Telur Ayam Negeri Grade
+                                A</span>
+                        </div>
+                        <div class="flex justify-between">
+                            <span class="text-shell-200">Estimasi Berat Bersih</span>
+                            <span id="res-weight" class="font-bold text-yolk-300">10.0 Kg</span>
+                        </div>
+                        <div class="flex justify-between">
+                            <span class="text-shell-200">Estimasi Jumlah Butir</span>
+                            <span id="res-eggs" class="font-bold text-white">± 160 Butir</span>
+                        </div>
+                        <div class="flex justify-between">
+                            <span class="text-shell-200">Subtotal Harga</span>
+                            <span id="res-subtotal" class="font-semibold text-white">Rp 265.000</span>
+                        </div>
+                        <div class="flex justify-between text-pasture-400">
+                            <span>Potongan Grosir</span>
+                            <span id="res-discount" class="font-bold">- Rp 0</span>
+                        </div>
+                    </div>
+
+                    <div class="pt-4 border-t border-white/15">
+                        <div class="flex justify-between items-baseline">
+                            <span class="text-sm text-shell-200">Total Estimasi Bayar</span>
+                            <span id="res-total" class="font-heading text-3xl font-extrabold text-yolk-400">Rp
+                                265.000</span>
+                        </div>
+                        <p class="text-xs text-shell-300 mt-1">*Gratis ongkir radius 15 km untuk pembelian minimal 15
+                            kg.</p>
+                    </div>
+
+                    <div class="space-y-3 pt-2">
+                        <button onclick="addCalculatorToCart()"
+                            class="w-full py-4 px-6 rounded-2xl bg-yolk-500 hover:bg-yolk-400 text-shell-900 font-heading font-extrabold text-base shadow-lg transition-all flex items-center justify-center gap-2">
+                            <i data-lucide="shopping-bag" class="w-5 h-5"></i>
+                            Masukkan ke Keranjang
+                        </button>
+                        <button onclick="directWhatsAppFromCalc()"
+                            class="w-full py-3.5 px-6 rounded-2xl bg-pasture-600 hover:bg-pasture-500 text-white font-heading font-bold text-sm transition-all flex items-center justify-center gap-2">
+                            <i data-lucide="message-circle" class="w-5 h-5"></i>
+                            Pesan Langsung via WhatsApp
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== 4. PROFIL PETERNAKAN & SISTEM BUDIDAYA ==================== -->
+    <section id="budidaya" class="py-16 lg:py-24 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid lg:grid-cols-12 gap-12 items-center">
+                <div class="lg:col-span-5 space-y-5">
+                    <span
+                        class="text-xs font-bold uppercase tracking-widest text-pasture-700 bg-pasture-50 px-3.5 py-1.5 rounded-full border border-pasture-200">Standar
+                        Budidaya Modern</span>
+                    <h2 class="font-heading text-3xl sm:text-4xl font-extrabold text-shell-900 leading-tight">
+                        Kualitas Telur Terbaik Berawal dari Ayam yang Bahagia & Sehat.
+                    </h2>
+                    <p class="text-shell-600 leading-relaxed">
+                        Berkah Farm menerapkan sistem peternakan <em>biosecurity</em> ketat dengan kandang
+                        <strong>Closed House</strong> berventilasi otomatis sehingga ayam terhindar dari stres panas dan
+                        penyakit.
+                    </p>
+
+                    <!-- Daily Harvest Timeline -->
+                    <div class="bg-shell-50 p-5 rounded-3xl border border-shell-200 space-y-4">
+                        <h3 class="font-heading font-bold text-base text-shell-900 flex items-center gap-2">
+                            <i data-lucide="calendar-clock" class="w-5 h-5 text-yolk-600"></i>
+                            Jadwal Operasional & Panen Harian
+                        </h3>
+                        <div class="space-y-3 text-sm">
+                            <div class="flex items-start gap-3">
+                                <span
+                                    class="font-bold text-yolk-700 bg-yolk-100 px-2.5 py-0.5 rounded-lg text-xs mt-0.5">05.30</span>
+                                <p class="text-shell-700">Pemberian pakan pagi racikan jagung pilihan, bungkil kedelai,
+                                    & probiotik alami.</p>
+                            </div>
+                            <div class="flex items-start gap-3">
+                                <span
+                                    class="font-bold text-pasture-800 bg-pasture-100 px-2.5 py-0.5 rounded-lg text-xs mt-0.5">07.00</span>
+                                <p class="text-shell-700">Panen gelombang pertama via conveyor higienis & sanitasi
+                                    cangkang.</p>
+                            </div>
+                            <div class="flex items-start gap-3">
+                                <span
+                                    class="font-bold text-shell-800 bg-shell-200 px-2.5 py-0.5 rounded-lg text-xs mt-0.5">09.30</span>
+                                <p class="text-shell-700">Grading berat (S/M/L), candling deteksi retak, dan pengepakan
+                                    tray/peti.</p>
+                            </div>
+                            <div class="flex items-start gap-3">
+                                <span
+                                    class="font-bold text-blue-800 bg-blue-100 px-2.5 py-0.5 rounded-lg text-xs mt-0.5">11.00</span>
+                                <p class="text-shell-700">Armada pengiriman berangkat menuju pelanggan rumah tangga &
+                                    mitra usaha.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 4 Pillars Grid -->
+                <div class="lg:col-span-7 grid sm:grid-cols-2 gap-6">
+                    <div
+                        class="p-6 rounded-3xl bg-shell-50 border border-shell-200 hover:border-yolk-400 transition-colors">
+                        <div
+                            class="w-12 h-12 rounded-2xl bg-yolk-100 text-yolk-600 flex items-center justify-center mb-4">
+                            <i data-lucide="home" class="w-6 h-6"></i>
+                        </div>
+                        <h3 class="font-heading font-bold text-lg text-shell-900 mb-2">Kandang Closed House Steril</h3>
+                        <p class="text-sm text-shell-600 leading-relaxed">Sirkulasi udara, suhu, dan pencahayaan
+                            dikontrol otomatis. Lantai baterai ergonomis menjaga telur langsung menggelinding bersih
+                            tanpa tersentuh kotoran.</p>
+                    </div>
+
+                    <div
+                        class="p-6 rounded-3xl bg-shell-50 border border-shell-200 hover:border-yolk-400 transition-colors">
+                        <div
+                            class="w-12 h-12 rounded-2xl bg-pasture-100 text-pasture-700 flex items-center justify-center mb-4">
+                            <i data-lucide="wheat" class="w-6 h-6"></i>
+                        </div>
+                        <h3 class="font-heading font-bold text-lg text-shell-900 mb-2">Pakan Alami Self-Mixing</h3>
+                        <p class="text-sm text-shell-600 leading-relaxed">Formulasi pakan mandiri kaya protein nabati,
+                            ekstrak herbal kunyit-jahe, dan minyak ikan (untuk varian Omega-3) sehingga kuning telur
+                            berwarna oranye pekat dan tidak amis.</p>
+                    </div>
+
+                    <div
+                        class="p-6 rounded-3xl bg-shell-50 border border-shell-200 hover:border-yolk-400 transition-colors">
+                        <div
+                            class="w-12 h-12 rounded-2xl bg-blue-100 text-blue-700 flex items-center justify-center mb-4">
+                            <i data-lucide="heart-pulse" class="w-6 h-6"></i>
+                        </div>
+                        <h3 class="font-heading font-bold text-lg text-shell-900 mb-2">Pengawasan Dokter Hewan</h3>
+                        <p class="text-sm text-shell-600 leading-relaxed">Pemeriksaan kesehatan rutin mingguan,
+                            vaksinasi terjadwal, dan bebas hormon pemacu maupun antibiotik berbahaya (No AGP).</p>
+                    </div>
+
+                    <div
+                        class="p-6 rounded-3xl bg-shell-50 border border-shell-200 hover:border-yolk-400 transition-colors">
+                        <div
+                            class="w-12 h-12 rounded-2xl bg-amber-100 text-amber-700 flex items-center justify-center mb-4">
+                            <i data-lucide="scan-line" class="w-6 h-6"></i>
+                        </div>
+                        <h3 class="font-heading font-bold text-lg text-shell-900 mb-2">Sortir Ukuran & Candling</h3>
+                        <p class="text-sm text-shell-600 leading-relaxed">Setiap butir melewati pemeriksaan sinar untuk
+                            memastikan tidak ada retak rambut dan dikelompokkan berdasarkan bobot seragam.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== 6. TESTIMONI PELANGGAN ==================== -->
+    <section class="py-16 lg:py-24 bg-yolk-50/70 border-y border-yolk-200/70">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-12">
+                <span
+                    class="text-xs font-bold uppercase tracking-widest text-shell-700 bg-white px-3.5 py-1.5 rounded-full border border-shell-200">Kepercayaan
+                    Mitra & Keluarga</span>
+                <h2 class="font-heading text-3xl sm:text-4xl font-extrabold text-shell-900 mt-3">Apa Kata Pelanggan
+                    Kami?</h2>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-6">
+                <!-- Testimonial 1 -->
+                <div class="bg-white p-7 rounded-3xl border border-shell-200 shadow-sm flex flex-col justify-between">
+                    <div>
+                        <div class="flex text-yolk-500 mb-4">
+                            <i data-lucide="star" class="w-4 h-4 fill-yolk-500"></i>
+                            <i data-lucide="star" class="w-4 h-4 fill-yolk-500"></i>
+                            <i data-lucide="star" class="w-4 h-4 fill-yolk-500"></i>
+                            <i data-lucide="star" class="w-4 h-4 fill-yolk-500"></i>
+                            <i data-lucide="star" class="w-4 h-4 fill-yolk-500"></i>
+                        </div>
+                        <p class="text-shell-700 text-sm leading-relaxed italic">
+                            "Sejak langganan telur dari Berkah Farm untuk toko bolu & kue kering saya, adonan jadi lebih
+                            mengembang sempurna dan tidak bau amis sama sekali. Kuning telurnya benar-benar pekat!"
+                        </p>
+                    </div>
+                    <div class="flex items-center gap-3 mt-6 pt-4 border-t border-shell-100">
+                        <div
+                            class="w-10 h-10 rounded-full bg-yolk-200 text-shell-900 font-bold flex items-center justify-center">
+                            SR</div>
+                        <div>
+                            <p class="font-heading font-bold text-sm text-shell-900">Ibu Sari Rahmawati</p>
+                            <p class="text-xs text-shell-500">Pemilik Dapur Kue Sari • Order 30 Kg/minggu</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Testimonial 2 -->
+                <div class="bg-white p-7 rounded-3xl border border-shell-200 shadow-sm flex flex-col justify-between">
+                    <div>
+                        <div class="flex text-yolk-500 mb-4">
+                            <i data-lucide="star" class="w-4 h-4 fill-yolk-500"></i>
+                            <i data-lucide="star" class="w-4 h-4 fill-yolk-500"></i>
+                            <i data-lucide="star" class="w-4 h-4 fill-yolk-500"></i>
+                            <i data-lucide="star" class="w-4 h-4 fill-yolk-500"></i>
+                            <i data-lucide="star" class="w-4 h-4 fill-yolk-500"></i>
+                        </div>
+                        <p class="text-shell-700 text-sm leading-relaxed italic">
+                            "Buat usaha warung makan & nasi goreng, pasokan telur yang tepat waktu itu krusial. Di sini
+                            cangkangnya bersih, jarang banget ada yang pecah di peti, dan harganya stabil."
+                        </p>
+                    </div>
+                    <div class="flex items-center gap-3 mt-6 pt-4 border-t border-shell-100">
+                        <div
+                            class="w-10 h-10 rounded-full bg-pasture-200 text-pasture-900 font-bold flex items-center justify-center">
+                            HP</div>
+                        <div>
+                            <p class="font-heading font-bold text-sm text-shell-900">Pak Hendra Pratama</p>
+                            <p class="text-xs text-shell-500">Pemilik Warung Nasi Makmur • Order 4 Peti/minggu</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Testimonial 3 -->
+                <div class="bg-white p-7 rounded-3xl border border-shell-200 shadow-sm flex flex-col justify-between">
+                    <div>
+                        <div class="flex text-yolk-500 mb-4">
+                            <i data-lucide="star" class="w-4 h-4 fill-yolk-500"></i>
+                            <i data-lucide="star" class="w-4 h-4 fill-yolk-500"></i>
+                            <i data-lucide="star" class="w-4 h-4 fill-yolk-500"></i>
+                            <i data-lucide="star" class="w-4 h-4 fill-yolk-500"></i>
+                            <i data-lucide="star" class="w-4 h-4 fill-yolk-500"></i>
+                        </div>
+                        <p class="text-shell-700 text-sm leading-relaxed italic">
+                            "Anak-anak suka banget sarapan telur Omega-3 rebus setengah matang dari Berkah Farm. Putih
+                            telurnya kental tanda masih segar banget, beda jauh sama yang sudah lama di pasar."
+                        </p>
+                    </div>
+                    <div class="flex items-center gap-3 mt-6 pt-4 border-t border-shell-100">
+                        <div
+                            class="w-10 h-10 rounded-full bg-shell-200 text-shell-900 font-bold flex items-center justify-center">
+                            DN</div>
+                        <div>
+                            <p class="font-heading font-bold text-sm text-shell-900">Dina Novitasari</p>
+                            <p class="text-xs text-shell-500">Ibu Rumah Tangga • Langganan Tray Omega-3</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== 6B. FAQ & LOKASI / KONTAK ==================== -->
+    <section id="faq" class="py-16 lg:py-24 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid lg:grid-cols-12 gap-12">
+                <!-- Left: Interactive FAQ Accordion -->
+                <div class="lg:col-span-6 space-y-6">
+                    <div>
+                        <span class="text-xs font-bold uppercase tracking-widest text-yolk-600">Tanya Jawab</span>
+                        <h2 class="font-heading text-3xl font-extrabold text-shell-900 mt-2">Pertanyaan yang Sering
+                            Diajukan</h2>
+                    </div>
+
+                    <div class="space-y-3" id="faq-container">
+                        <!-- FAQ Item 1 -->
+                        <div class="border border-shell-200 rounded-2xl overflow-hidden">
+                            <button onclick="toggleFaq(0)"
+                                class="w-full p-5 text-left font-heading font-bold text-shell-900 flex justify-between items-center bg-shell-50 hover:bg-yolk-50/50 transition-colors">
+                                <span>Berapa minimal pembelian untuk diantar ke alamat?</span>
+                                <i data-lucide="chevron-down"
+                                    class="faq-icon w-5 h-5 text-shell-600 transition-transform"></i>
+                            </button>
+                            <div class="faq-content px-5 pb-5 pt-2 text-sm text-shell-600 leading-relaxed">
+                                Untuk pembelian eceran minimal 2 kg atau 1 tray (30 butir) dapat kami antar dengan
+                                ongkos kirim flat Rp 10.000 area kota. Pembelian minimal 15 kg (atau 1 peti) mendapatkan
+                                <strong>Gratis Ongkir</strong> radius 15 km dari gudang sortir kami.
+                            </div>
+                        </div>
+
+                        <!-- FAQ Item 2 -->
+                        <div class="border border-shell-200 rounded-2xl overflow-hidden">
+                            <button onclick="toggleFaq(1)"
+                                class="w-full p-5 text-left font-heading font-bold text-shell-900 flex justify-between items-center bg-shell-50 hover:bg-yolk-50/50 transition-colors">
+                                <span>Bagaimana jika ada telur yang pecah saat pengiriman?</span>
+                                <i data-lucide="chevron-down"
+                                    class="faq-icon w-5 h-5 text-shell-600 transition-transform"></i>
+                            </button>
+                            <div class="faq-content hidden px-5 pb-5 pt-2 text-sm text-shell-600 leading-relaxed">
+                                Kami memberikan <strong>Garansi Ganti Baru 100%</strong> untuk telur yang pecah atau
+                                retak akibat proses pengiriman armada kami. Cukup foto saat serah terima dengan kurir,
+                                dan akan kami ganti pada pengiriman berikutnya atau dipotong langsung dari tagihan.
+                            </div>
+                        </div>
+
+                        <!-- FAQ Item 3 -->
+                        <div class="border border-shell-200 rounded-2xl overflow-hidden">
+                            <button onclick="toggleFaq(2)"
+                                class="w-full p-5 text-left font-heading font-bold text-shell-900 flex justify-between items-center bg-shell-50 hover:bg-yolk-50/50 transition-colors">
+                                <span>Apakah bisa kontrak harga tetap untuk warung/toko kue?</span>
+                                <i data-lucide="chevron-down"
+                                    class="faq-icon w-5 h-5 text-shell-600 transition-transform"></i>
+                            </button>
+                            <div class="faq-content hidden px-5 pb-5 pt-2 text-sm text-shell-600 leading-relaxed">
+                                Tentu bisa! Untuk mitra B2B (warung makan, katering, toko roti, dan agen sembako) dengan
+                                pengambilan rutin minimal 30 kg per minggu, kami menyediakan skema kontrak harga stabil
+                                dan prioritas kuota panen pagi.
+                            </div>
+                        </div>
+
+                        <!-- FAQ Item 4 -->
+                        <div class="border border-shell-200 rounded-2xl overflow-hidden">
+                            <button onclick="toggleFaq(3)"
+                                class="w-full p-5 text-left font-heading font-bold text-shell-900 flex justify-between items-center bg-shell-50 hover:bg-yolk-50/50 transition-colors">
+                                <span>Berapa lama daya tahan telur segar dari peternakan?</span>
+                                <i data-lucide="chevron-down"
+                                    class="faq-icon w-5 h-5 text-shell-600 transition-transform"></i>
+                            </button>
+                            <div class="faq-content hidden px-5 pb-5 pt-2 text-sm text-shell-600 leading-relaxed">
+                                Karena telur kami baru dipanen kurang dari 24 jam, telur dapat bertahan segar hingga
+                                <strong>14–21 hari di suhu ruang</strong> yang sejuk, dan hingga <strong>35–40 hari di
+                                    dalam lemari pendingin</strong> (chiller).
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right: Lokasi Kandang, Gudang & Form Kontak Cepat -->
+                <div class="lg:col-span-6">
+                    <div class="bg-shell-50 rounded-3xl p-6 sm:p-8 border border-shell-200 space-y-6">
+                        <div>
+                            <span class="text-xs font-bold uppercase tracking-widest text-pasture-700">Lokasi &
+                                Kemitraan</span>
+                            <h3 class="font-heading text-2xl font-extrabold text-shell-900 mt-1">Kunjungi Gudang Sortir
+                                & Kandang</h3>
+                            <p class="text-sm text-shell-600 mt-1">Melayani pengambilan langsung di gudang maupun
+                                pengiriman terjadwal setiap hari.</p>
+                        </div>
+
+                        <div class="space-y-4 text-sm">
+                            <div class="flex items-start gap-3.5 bg-white p-4 rounded-2xl border border-shell-200">
+                                <div
+                                    class="w-10 h-10 rounded-xl bg-yolk-100 text-yolk-600 flex items-center justify-center shrink-0">
+                                    <i data-lucide="map-pin" class="w-5 h-5"></i>
+                                </div>
+                                <div>
+                                    <p class="font-bold text-shell-900">Lokasi Kandang & Gudang Utama</p>
+                                    <p class="text-shell-600 mt-0.5">Jl. Raya Agraria No. 88, Kawasan Peternakan
+                                        Terpadu, Kec. Cisayong, Kab. Tasikmalaya, Jawa Barat 46153</p>
+                                </div>
+                            </div>
+
+                            <div class="grid sm:grid-cols-2 gap-4">
+                                <div class="flex items-start gap-3 bg-white p-4 rounded-2xl border border-shell-200">
+                                    <div
+                                        class="w-9 h-9 rounded-xl bg-pasture-100 text-pasture-700 flex items-center justify-center shrink-0">
+                                        <i data-lucide="phone" class="w-4 h-4"></i>
+                                    </div>
+                                    <div>
+                                        <p class="font-bold text-shell-900">WhatsApp Order</p>
+                                        <p class="text-shell-600 mt-0.5">+62 812-3456-7890</p>
+                                    </div>
+                                </div>
+                                <div class="flex items-start gap-3 bg-white p-4 rounded-2xl border border-shell-200">
+                                    <div
+                                        class="w-9 h-9 rounded-xl bg-shell-100 text-shell-700 flex items-center justify-center shrink-0">
+                                        <i data-lucide="clock" class="w-4 h-4"></i>
+                                    </div>
+                                    <div>
+                                        <p class="font-bold text-shell-900">Jam Operasional</p>
+                                        <p class="text-shell-600 mt-0.5">Senin - Minggu (06.00 - 17.00)</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Quick Inquiry Form -->
+                        <form onsubmit="submitQuickContact(event)"
+                            class="bg-white p-5 rounded-2xl border border-shell-200 space-y-4">
+                            <p class="font-heading font-bold text-sm text-shell-900">Ajukan Penawaran Kemitraan / Tanya
+                                Stok</p>
+                            <div class="grid sm:grid-cols-2 gap-3">
+                                <input type="text" id="contact-name" required placeholder="Nama Anda / Nama Usaha"
+                                    class="w-full px-4 py-2.5 rounded-xl border border-shell-200 text-sm focus:outline-none focus:border-yolk-500">
+                                <input type="tel" id="contact-phone" required placeholder="Nomor WhatsApp"
+                                    class="w-full px-4 py-2.5 rounded-xl border border-shell-200 text-sm focus:outline-none focus:border-yolk-500">
+                            </div>
+                            <textarea id="contact-msg" rows="2" required
+                                placeholder="Tulis kebutuhan Anda (misal: Suplai rutin 50 kg/minggu untuk toko kue)..."
+                                class="w-full px-4 py-2.5 rounded-xl border border-shell-200 text-sm focus:outline-none focus:border-yolk-500"></textarea>
+                            <button type="submit"
+                                class="w-full py-3 rounded-xl bg-shell-900 hover:bg-shell-800 text-white font-heading font-bold text-sm transition-colors">
+                                Kirim Pesan ke Admin Kandang
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== FOOTER ==================== -->
+    <footer class="bg-shell-900 text-shell-200 py-12 border-t border-shell-800">
+        <div
+            class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row justify-between items-center gap-6">
+            <div class="flex items-center gap-3">
+                <div class="w-10 h-10 rounded-xl bg-yolk-500 flex items-center justify-center text-shell-900">
+                    <i data-lucide="egg" class="w-5 h-5 fill-shell-900"></i>
+                </div>
+                <div>
+                    <span class="font-heading font-extrabold text-lg text-white block leading-none">BERKAH FARM</span>
+                    <span class="text-xs text-shell-400">Peternakan Ayam Petelur Modern & Higienis</span>
+                </div>
+            </div>
+            <p class="text-xs text-shell-400 text-center md:text-right">
+                &copy; 2026 Berkah Farm Indonesia. Seluruh Hak Cipta Dilindungi. • Harga terupdate otomatis sesuai harga
+                kandang harian.
+            </p>
+        </div>
+    </footer>
+
+    <!-- ==================== SLIDE-OVER SHOPPING CART & WHATSAPP CHECKOUT ==================== -->
+    <div id="cart-overlay" onclick="toggleCartDrawer()"
+        class="fixed inset-0 bg-shell-900/60 backdrop-blur-xs z-50 hidden transition-opacity"></div>
+    <aside id="cart-drawer"
+        class="fixed top-0 right-0 h-full w-full max-w-md bg-white z-50 shadow-2xl transform translate-x-full transition-transform duration-300 flex flex-col">
+        <!-- Drawer Header -->
+        <div class="p-6 border-b border-shell-200 flex items-center justify-between bg-yolk-50">
+            <div class="flex items-center gap-2.5">
+                <i data-lucide="shopping-basket" class="w-6 h-6 text-yolk-600"></i>
+                <h3 class="font-heading font-extrabold text-lg text-shell-900">Keranjang Pesanan</h3>
+            </div>
+            <button onclick="toggleCartDrawer()" class="p-2 rounded-xl hover:bg-yolk-200/60 text-shell-700">
+                <i data-lucide="x" class="w-5 h-5"></i>
+            </button>
+        </div>
+
+        <!-- Cart Items List -->
+        <div id="cart-items-container" class="flex-1 overflow-y-auto p-6 space-y-4">
+            <!-- Rendered by JS -->
+        </div>
+
+        <!-- Checkout Form & Total -->
+        <div class="p-6 border-t border-shell-200 bg-shell-50 space-y-4">
+            <div class="space-y-1.5 text-sm">
+                <div class="flex justify-between text-shell-600">
+                    <span>Total Berat Estimasi</span>
+                    <span id="cart-total-weight" class="font-semibold text-shell-900">0 Kg</span>
+                </div>
+                <div class="flex justify-between items-baseline pt-1">
+                    <span class="font-bold text-shell-900">Total Pembayaran</span>
+                    <span id="cart-total-price" class="font-heading text-2xl font-extrabold text-yolk-600">Rp 0</span>
+                </div>
+            </div>
+
+            <!-- Customer Details for WhatsApp -->
+            <div class="space-y-2.5 pt-2 border-t border-shell-200">
+                <input type="text" id="checkout-name" placeholder="Nama Pemesan *"
+                    class="w-full px-3.5 py-2.5 rounded-xl border border-shell-300 bg-white text-sm focus:outline-none focus:border-yolk-500">
+                <input type="text" id="checkout-address" placeholder="Alamat Pengiriman Lengkap *"
+                    class="w-full px-3.5 py-2.5 rounded-xl border border-shell-300 bg-white text-sm focus:outline-none focus:border-yolk-500">
+                <select id="checkout-delivery"
+                    class="w-full px-3.5 py-2.5 rounded-xl border border-shell-300 bg-white text-sm focus:outline-none focus:border-yolk-500">
+                    <option value="Kirim Armada Kandang (Pagi 09.00)">Kirim Armada Kandang (Pagi 09.00)</option>
+                    <option value="Kirim Armada Kandang (Sore 15.00)">Kirim Armada Kandang (Sore 15.00)</option>
+                    <option value="Ambil Sendiri di Gudang">Ambil Sendiri di Gudang Sortir</option>
+                </select>
+            </div>
+
+            <button onclick="processWhatsAppCheckout()"
+                class="w-full py-4 px-6 rounded-2xl bg-pasture-600 hover:bg-pasture-700 text-white font-heading font-bold text-sm shadow-lg transition-all flex items-center justify-center gap-2">
+                <i data-lucide="send" class="w-4 h-4"></i>
+                Kirim Pesanan via WhatsApp
+            </button>
+        </div>
+    </aside>
+
+    <!-- ==================== CUSTOM TOAST NOTIFICATION ==================== -->
+    <div id="toast-box"
+        class="fixed bottom-5 right-5 z-50 transform translate-y-24 opacity-0 transition-all duration-300 pointer-events-none">
+        <div
+            class="bg-shell-900 text-white px-5 py-3.5 rounded-2xl shadow-xl flex items-center gap-3 border border-shell-700">
+            <div class="w-7 h-7 rounded-full bg-pasture-500 text-white flex items-center justify-center shrink-0">
+                <i data-lucide="check" class="w-4 h-4"></i>
+            </div>
+            <p id="toast-message" class="text-sm font-medium">Produk ditambahkan ke keranjang!</p>
+        </div>
+    </div>
+
+    <!-- ==================== JAVASCRIPT LOGIC ==================== -->
+    <script>
+        // --- 1. DATA KATALOG PRODUK ---
+        const productsData = [
+            {
+                id: 'negeri-kg',
+                category: 'negeri',
+                badge: 'Terlaris Eceran',
+                badgeColor: 'bg-yolk-100 text-yolk-800',
+                name: 'Telur Ayam Negeri Grade A (1 Kg)',
+                unitLabel: '1 Kg (± 16 Butir)',
+                weightKg: 1,
+                eggsCount: 16,
+                price: 26500,
+                desc: 'Dipanen pagi hari, cangkang cokelat mulus dan tebal, ukuran seragam untuk kebutuhan masak harian.',
+                img: 'https://images.unsplash.com/photo-1587486913049-53fc88980cfc?auto=format&fit=crop&w=600&q=80'
+            },
+            {
+                id: 'negeri-tray',
+                category: 'negeri',
+                badge: 'Hemat Keluarga',
+                badgeColor: 'bg-pasture-100 text-pasture-800',
+                name: 'Telur Ayam Negeri — 1 Tray (30 Butir)',
+                unitLabel: '1 Tray (± 1,85 Kg)',
+                weightKg: 1.85,
+                eggsCount: 30,
+                price: 48000,
+                desc: 'Kemasan mika/pulp tray aman anti guncangan. Praktis untuk stok keluarga 1–2 minggu.',
+                img: 'https://images.unsplash.com/photo-1506976785307-8732e854ad03?auto=format&fit=crop&w=600&q=80'
+            },
+            {
+                id: 'omega-tray',
+                category: 'omega',
+                badge: 'Kaya Omega-3 & DHA',
+                badgeColor: 'bg-amber-100 text-amber-800',
+                name: 'Telur Omega-3 Premium (1 Tray / 30 Butir)',
+                unitLabel: '1 Tray (± 1,85 Kg)',
+                weightKg: 1.85,
+                eggsCount: 30,
+                price: 62000,
+                desc: 'Kuning telur oranye pekat, tinggi Omega-3, rendah kolesterol, cocok untuk MPASI & diet sehat.',
+                img: 'https://images.unsplash.com/photo-1598965675045-45c5e72c7d05?auto=format&fit=crop&w=600&q=80'
+            },
+            {
+                id: 'kampung-pack',
+                category: 'kampung',
+                badge: '100% Kampung Asli',
+                badgeColor: 'bg-shell-200 text-shell-900',
+                name: 'Telur Ayam Kampung Asli (1 Tray / 30 Butir)',
+                unitLabel: '1 Tray (± 1,4 Kg)',
+                weightKg: 1.4,
+                eggsCount: 30,
+                price: 75000,
+                desc: 'Dari ayam kampung umbaran semi-intensif dengan pakan herbal. Gurih alami untuk jamu & kuliner.',
+                img: 'https://images.unsplash.com/photo-1518569656558-1f25e69d93d7?auto=format&fit=crop&w=600&q=80'
+            },
+            {
+                id: 'grosir-peti',
+                category: 'grosir',
+                badge: 'Paket Warung & Toko',
+                badgeColor: 'bg-blue-100 text-blue-800',
+                name: 'Paket Grosir 1 Peti Kayu (15 Kg)',
+                unitLabel: '1 Peti (± 240 Butir)',
+                weightKg: 15,
+                eggsCount: 240,
+                price: 377500,
+                desc: 'Sudah termasuk diskon grosir 5% + peti kayu pengaman. Pilihan utama warung makan & agen sembako.',
+                img: 'https://images.unsplash.com/photo-1569288052389-dac9b01c9c05?auto=format&fit=crop&w=600&q=80'
+            },
+            {
+                id: 'grosir-bakery',
+                category: 'grosir',
+                badge: 'Best Seller Bakery',
+                badgeColor: 'bg-yolk-200 text-shell-900',
+                name: 'Paket Bakery & Katering (30 Kg / 2 Peti)',
+                unitLabel: '30 Kg (± 480 Butir)',
+                weightKg: 30,
+                eggsCount: 480,
+                price: 745000,
+                desc: 'Telur segar usia < 12 jam dengan putih telur super kental untuk daya kembang kue maksimal.',
+                img: 'https://images.unsplash.com/photo-1607690424560-35d967d6ad7c?auto=format&fit=crop&w=600&q=80'
+            }
+        ];
+
+        // --- 2. DATA TRANSPARANSI PRODUKSI HARIAN ---
+        const productionStats = {
+            all: {
+                harvest: '18.450 <span class="text-base font-semibold text-shell-600">Butir</span>',
+                harvestKg: 'Setara ± 1.153 Kg (Hen Day 92.4%)',
+                stock: '680 <span class="text-base font-semibold text-shell-600">Kg</span>',
+                stockPct: '68%',
+                haugh: '94.5 <span class="text-base font-semibold text-pasture-700">Grade AA</span>',
+                temp: '24.5°C <span class="text-base font-semibold text-shell-600">/ 62%</span>',
+                days: [
+                    { day: 'Kam', kg: 1110, note: 'Lolos Sortir 98.9%' },
+                    { day: 'Jum', kg: 1135, note: 'Lolos Sortir 99.0%' },
+                    { day: 'Sab', kg: 1160, note: 'Lolos Sortir 99.2%' },
+                    { day: 'Min', kg: 1125, note: 'Lolos Sortir 98.8%' },
+                    { day: 'Sen', kg: 1140, note: 'Lolos Sortir 99.1%' },
+                    { day: 'Sel', kg: 1148, note: 'Lolos Sortir 99.0%' },
+                    { day: 'Hari Ini', kg: 1153, note: 'Lolos Sortir 99.1%' }
+                ]
+            },
+            closed: {
+                harvest: '14.200 <span class="text-base font-semibold text-shell-600">Butir</span>',
+                harvestKg: 'Setara ± 887 Kg (Hen Day 93.8%)',
+                stock: '510 <span class="text-base font-semibold text-shell-600">Kg</span>',
+                stockPct: '62%',
+                haugh: '94.2 <span class="text-base font-semibold text-pasture-700">Grade AA</span>',
+                temp: '24.0°C <span class="text-base font-semibold text-shell-600">/ 60%</span>',
+                days: [
+                    { day: 'Kam', kg: 860, note: 'Closed House A' },
+                    { day: 'Jum', kg: 875, note: 'Closed House A' },
+                    { day: 'Sab', kg: 890, note: 'Closed House A' },
+                    { day: 'Min', kg: 870, note: 'Closed House A' },
+                    { day: 'Sen', kg: 880, note: 'Closed House A' },
+                    { day: 'Sel', kg: 882, note: 'Closed House A' },
+                    { day: 'Hari Ini', kg: 887, note: 'Closed House A' }
+                ]
+            },
+            omega: {
+                harvest: '4.250 <span class="text-base font-semibold text-shell-600">Butir</span>',
+                harvestKg: 'Setara ± 266 Kg (Pakan Omega-3)',
+                stock: '170 <span class="text-base font-semibold text-shell-600">Kg</span>',
+                stockPct: '78%',
+                haugh: '96.0 <span class="text-base font-semibold text-pasture-700">Super AA</span>',
+                temp: '23.5°C <span class="text-base font-semibold text-shell-600">/ 58%</span>',
+                days: [
+                    { day: 'Kam', kg: 250, note: 'Unit Omega-3' },
+                    { day: 'Jum', kg: 260, note: 'Unit Omega-3' },
+                    { day: 'Sab', kg: 270, note: 'Unit Omega-3' },
+                    { day: 'Min', kg: 255, note: 'Unit Omega-3' },
+                    { day: 'Sen', kg: 260, note: 'Unit Omega-3' },
+                    { day: 'Sel', kg: 266, note: 'Unit Omega-3' },
+                    { day: 'Hari Ini', kg: 266, note: 'Unit Omega-3' }
+                ]
+            }
+        };
+
+        // --- 3. STATE APLIKASI ---
+        let cart = [];
+        let calcState = {
+            type: 'negeri', // negeri | omega | kampung
+            unit: 'kg',     // kg | tray | peti
+            qty: 10
+        };
+
+        const eggPricesPerKg = {
+            negeri: { name: 'Telur Ayam Negeri Grade A', pricePerKg: 26500, eggsPerKg: 16 },
+            omega: { name: 'Telur Omega-3 Premium', pricePerKg: 34000, eggsPerKg: 16 },
+            kampung: { name: 'Telur Ayam Kampung Asli', pricePerKg: 52000, eggsPerKg: 21 }
+        };
+
+        const unitMultipliers = {
+            kg: { label: 'Kg', weightKg: 1 },
+            tray: { label: 'Tray (30 Butir)', weightKg: 1.85 },
+            peti: { label: 'Peti (15 Kg)', weightKg: 15 }
+        };
+
+        // --- FORMAT RUPIAH ---
+        function formatRupiah(num) {
+            return 'Rp ' + Math.round(num).toLocaleString('id-ID');
+        }
+
+        // --- RENDER KATALOG PRODUK ---
+        function renderProducts(filter = 'all') {
+            const grid = document.getElementById('product-grid');
+            const filtered = filter === 'all'
+                ? productsData
+                : productsData.filter(p => p.category === filter);
+
+            grid.innerHTML = filtered.map(item => `
+                <div class="bg-white rounded-3xl border border-shell-200 overflow-hidden shadow-sm hover:shadow-xl transition-all flex flex-col justify-between group">
+                    <div>
+                        <div class="relative h-52 bg-yolk-100 overflow-hidden">
+                            <img 
+                                src="${item.img}" 
+                                onerror="this.src='https://placehold.co/600x400/FEF3C7/5C3320?text=${encodeURIComponent(item.name)}'"
+                                alt="${item.name}" 
+                                class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                            >
+                            <span class="absolute top-3.5 left-3.5 px-3 py-1 rounded-full text-xs font-bold shadow-xs ${item.badgeColor}">
+                                ${item.badge}
+                            </span>
+                        </div>
+                        <div class="p-6">
+                            <span class="text-xs font-semibold text-shell-500">${item.unitLabel}</span>
+                            <h3 class="font-heading font-bold text-lg text-shell-900 mt-1">${item.name}</h3>
+                            <p class="text-sm text-shell-600 mt-2 leading-relaxed">${item.desc}</p>
+                        </div>
+                    </div>
+
+                    <div class="px-6 pb-6 pt-3 border-t border-shell-100 flex items-center justify-between gap-4">
+                        <div>
+                            <span class="text-xs text-shell-500 block">Harga Kandang</span>
+                            <span class="font-heading text-xl font-extrabold text-shell-900">${formatRupiah(item.price)}</span>
+                        </div>
+                        <button onclick="addProductToCart('${item.id}')" class="px-4 py-3 rounded-2xl bg-yolk-500 hover:bg-yolk-600 text-shell-900 font-heading font-bold text-sm transition-colors flex items-center gap-2 shrink-0">
+                            <i data-lucide="plus" class="w-4 h-4"></i>
+                            Tambah
+                        </button>
+                    </div>
+                </div>
+            `).join('');
+
+            lucide.createIcons();
+        }
+
+        function filterProducts(category) {
+            document.querySelectorAll('.prod-filter').forEach(btn => {
+                btn.classList.remove('bg-shell-900', 'text-white');
+                btn.classList.add('bg-white', 'text-shell-700', 'border', 'border-shell-200');
+            });
+            event.target.classList.remove('bg-white', 'text-shell-700', 'border', 'border-shell-200');
+            event.target.classList.add('bg-shell-900', 'text-white');
+            renderProducts(category);
+        }
+
+        // --- DASHBOARD TRANSPARANSI PRODUKSI ---
+        function updateProductionView(key) {
+            const data = productionStats[key];
+            document.getElementById('stat-harvest').innerHTML = data.harvest;
+            document.getElementById('stat-harvest-kg').innerHTML = `<i data-lucide="trending-up" class="w-3.5 h-3.5"></i> ${data.harvestKg}`;
+            document.getElementById('stat-stock').innerHTML = data.stock;
+            document.getElementById('stat-stock-bar').style.width = data.stockPct;
+            document.getElementById('stat-haugh').innerHTML = data.haugh;
+            document.getElementById('stat-temp').innerHTML = data.temp;
+
+            // Update tab styles
+            document.querySelectorAll('.house-tab').forEach(tab => {
+                tab.classList.remove('bg-white', 'text-shell-900', 'shadow-sm');
+                tab.classList.add('text-shell-600');
+            });
+            const activeTab = document.getElementById(`btn-house-${key}`);
+            activeTab.classList.add('bg-white', 'text-shell-900', 'shadow-sm');
+            activeTab.classList.remove('text-shell-600');
+
+            // Render Bar Chart
+            const maxKg = Math.max(...data.days.map(d => d.kg));
+            const chartEl = document.getElementById('production-chart');
+            chartEl.innerHTML = data.days.map((d, idx) => {
+                const heightPct = Math.round((d.kg / maxKg) * 100);
+                const isToday = idx === data.days.length - 1;
+                return `
+                    <button type="button" onclick="selectChartDay('${d.day}', ${d.kg}, '${d.note}')" class="flex flex-col items-center h-full justify-end group focus:outline-none">
+                        <span class="text-[11px] font-bold text-shell-600 mb-1.5 opacity-80 group-hover:opacity-100">${d.kg}</span>
+                        <div class="w-full max-w-[44px] rounded-t-xl transition-all duration-300 ${isToday ? 'bg-yolk-500 group-hover:bg-yolk-600' : 'bg-shell-300 group-hover:bg-yolk-400'}" style="height: ${heightPct}%"></div>
+                        <span class="text-xs font-bold mt-2 ${isToday ? 'text-yolk-700' : 'text-shell-600'}">${d.day}</span>
+                    </button>
+                `;
+            }).join('');
+
+            const lastDay = data.days[data.days.length - 1];
+            document.getElementById('chart-selected-info').textContent = `${lastDay.day}: ${lastDay.kg.toLocaleString('id-ID')} Kg (${lastDay.note})`;
+            lucide.createIcons();
+        }
+
+        function selectChartDay(day, kg, note) {
+            document.getElementById('chart-selected-info').textContent = `${day}: ${kg.toLocaleString('id-ID')} Kg (${note})`;
+        }
+
+        // --- KALKULATOR ESTIMASI & HARGA GROSIR ---
+        function selectCalcType(type) {
+            calcState.type = type;
+            document.querySelectorAll('.calc-type-btn').forEach(btn => {
+                if (btn.dataset.type === type) {
+                    btn.classList.add('border-yolk-500', 'bg-yolk-50');
+                    btn.classList.remove('border-shell-200');
+                } else {
+                    btn.classList.remove('border-yolk-500', 'bg-yolk-50');
+                    btn.classList.add('border-shell-200');
+                }
+            });
+            recalculateEstimate();
+        }
+
+        function selectCalcUnit(unit) {
+            calcState.unit = unit;
+            document.getElementById('calc-unit-label').textContent = unitMultipliers[unit].label;
+            document.querySelectorAll('.calc-unit-btn').forEach(btn => {
+                if (btn.dataset.unit === unit) {
+                    btn.classList.add('border-yolk-500', 'bg-yolk-50');
+                    btn.classList.remove('border-shell-200');
+                } else {
+                    btn.classList.remove('border-yolk-500', 'bg-yolk-50');
+                    btn.classList.add('border-shell-200');
+                }
+            });
+            recalculateEstimate();
+        }
+
+        function adjustCalcQty(delta) {
+            const input = document.getElementById('calc-qty');
+            let val = parseInt(input.value || 1) + delta;
+            if (val < 1) val = 1;
+            input.value = val;
+            recalculateEstimate();
+        }
+
+        function setCalcQty(val) {
+            document.getElementById('calc-qty').value = val;
+            recalculateEstimate();
+        }
+
+        function getEstimateDetails() {
+            const qty = Math.max(1, parseInt(document.getElementById('calc-qty').value) || 1);
+            calcState.qty = qty;
+
+            const eggInfo = eggPricesPerKg[calcState.type];
+            const unitInfo = unitMultipliers[calcState.unit];
+
+            const totalWeightKg = qty * unitInfo.weightKg;
+            const totalEggs = calcState.unit === 'tray'
+                ? qty * 30
+                : Math.round(totalWeightKg * eggInfo.eggsPerKg);
+
+            const subtotal = totalWeightKg * eggInfo.pricePerKg;
+
+            // Wholesale Discount Tiers based on total weight
+            let discountRate = 0;
+            if (totalWeightKg >= 50) {
+                discountRate = 0.10; // 10%
+            } else if (totalWeightKg >= 15) {
+                discountRate = 0.05; // 5%
+            }
+
+            const discountAmount = subtotal * discountRate;
+            const finalTotal = subtotal - discountAmount;
+
+            return {
+                qty,
+                eggInfo,
+                unitInfo,
+                totalWeightKg,
+                totalEggs,
+                subtotal,
+                discountRate,
+                discountAmount,
+                finalTotal
+            };
+        }
+
+        function recalculateEstimate() {
+            const est = getEstimateDetails();
+
+            document.getElementById('res-product-name').textContent = `${est.eggInfo.name} (${est.qty} ${est.unitInfo.label})`;
+            document.getElementById('res-weight').textContent = `${est.totalWeightKg.toFixed(1)} Kg`;
+            document.getElementById('res-eggs').textContent = `± ${est.totalEggs.toLocaleString('id-ID')} Butir`;
+            document.getElementById('res-subtotal').textContent = formatRupiah(est.subtotal);
+            document.getElementById('res-discount').textContent = `- ${formatRupiah(est.discountAmount)}`;
+            document.getElementById('res-total').textContent = formatRupiah(est.finalTotal);
+
+            // Update Progress Bar
+            const pctBadge = document.getElementById('discount-percent-badge');
+            const tierText = document.getElementById('discount-tier-text');
+            const bar = document.getElementById('discount-progress-bar');
+
+            if (est.totalWeightKg >= 50) {
+                pctBadge.textContent = '10% Diskon Maksimal!';
+                tierText.textContent = 'Selamat! Anda mendapatkan harga Agen/Grosir Besar (Diskon 10%).';
+                bar.style.width = '100%';
+            } else if (est.totalWeightKg >= 15) {
+                const rem = (50 - est.totalWeightKg).toFixed(1);
+                pctBadge.textContent = '5% Diskon Grosir';
+                tierText.textContent = `Diskon 5% aktif! Tambah ${rem} kg lagi untuk Diskon 10%.`;
+                bar.style.width = `${Math.min(95, (est.totalWeightKg / 50) * 100)}%`;
+            } else {
+                const rem = (15 - est.totalWeightKg).toFixed(1);
+                pctBadge.textContent = '0% Diskon';
+                tierText.textContent = `Tambah ${rem} kg lagi untuk buka Diskon Grosir 5%!`;
+                bar.style.width = `${Math.max(10, (est.totalWeightKg / 15) * 50)}%`;
+            }
+        }
+
+        // --- KERANJANG BELANJA & WHATSAPP CHECKOUT ---
+        function addProductToCart(productId) {
+            const product = productsData.find(p => p.id === productId);
+            if (!product) return;
+
+            const existing = cart.find(item => item.id === productId);
+            if (existing) {
+                existing.qty += 1;
+            } else {
+                cart.push({
+                    id: product.id,
+                    name: product.name,
+                    unitPrice: product.price,
+                    weightKg: product.weightKg,
+                    qty: 1
+                });
+            }
+
+            updateCartUI();
+            showToast(`${product.name} ditambahkan ke keranjang!`);
+        }
+
+        function addCalculatorToCart() {
+            const est = getEstimateDetails();
+            const customId = `calc-${calcState.type}-${calcState.unit}-${est.qty}`;
+            const itemName = `${est.eggInfo.name} (${est.qty} ${est.unitInfo.label}${est.discountRate > 0 ? ` - Disc ${est.discountRate * 100}%` : ''})`;
+
+            cart.push({
+                id: customId + '-' + Date.now(),
+                name: itemName,
+                unitPrice: Math.round(est.finalTotal),
+                weightKg: est.totalWeightKg,
+                qty: 1
+            });
+
+            updateCartUI();
+            showToast('Pesanan kalkulator berhasil masuk keranjang!');
+            toggleCartDrawer();
+        }
+
+        function changeCartItemQty(index, delta) {
+            cart[index].qty += delta;
+            if (cart[index].qty <= 0) {
+                cart.splice(index, 1);
+            }
+            updateCartUI();
+        }
+
+        function updateCartUI() {
+            const container = document.getElementById('cart-items-container');
+            const badge = document.getElementById('cart-badge');
+
+            const totalItems = cart.reduce((sum, item) => sum + item.qty, 0);
+            badge.textContent = totalItems;
+
+            if (cart.length === 0) {
+                container.innerHTML = `
+                    <div class="text-center py-12 space-y-3">
+                        <div class="w-16 h-16 rounded-full bg-shell-100 text-shell-400 flex items-center justify-center mx-auto">
+                            <i data-lucide="shopping-basket" class="w-8 h-8"></i>
+                        </div>
+                        <p class="font-heading font-bold text-shell-800">Keranjang Masih Kosong</p>
+                        <p class="text-xs text-shell-500 max-w-xs mx-auto">Silakan pilih produk telur dari katalog atau gunakan kalkulator grosir untuk menghitung pesanan Anda.</p>
+                    </div>
+                `;
+                document.getElementById('cart-total-weight').textContent = '0 Kg';
+                document.getElementById('cart-total-price').textContent = 'Rp 0';
+                lucide.createIcons();
+                return;
+            }
+
+            let totalWeight = 0;
+            let totalPrice = 0;
+
+            container.innerHTML = cart.map((item, idx) => {
+                const subPrice = item.unitPrice * item.qty;
+                const subWeight = item.weightKg * item.qty;
+                totalWeight += subWeight;
+                totalPrice += subPrice;
+
+                return `
+                    <div class="p-4 rounded-2xl bg-shell-50 border border-shell-200 flex justify-between items-center gap-3">
+                        <div class="flex-1">
+                            <p class="font-heading font-bold text-sm text-shell-900 leading-snug">${item.name}</p>
+                            <p class="text-xs text-shell-500 mt-1">Est. ${subWeight.toFixed(1)} Kg • ${formatRupiah(subPrice)}</p>
+                        </div>
+                        <div class="flex items-center gap-2 bg-white border border-shell-200 rounded-xl p-1">
+                            <button onclick="changeCartItemQty(${idx}, -1)" class="w-7 h-7 rounded-lg hover:bg-shell-100 font-bold text-shell-800">-</button>
+                            <span class="text-xs font-bold w-5 text-center">${item.qty}</span>
+                            <button onclick="changeCartItemQty(${idx}, 1)" class="w-7 h-7 rounded-lg hover:bg-shell-100 font-bold text-shell-800">+</button>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+
+            document.getElementById('cart-total-weight').textContent = `${totalWeight.toFixed(1)} Kg`;
+            document.getElementById('cart-total-price').textContent = formatRupiah(totalPrice);
+            lucide.createIcons();
+        }
+
+        function directWhatsAppFromCalc() {
+            const est = getEstimateDetails();
+            const message = `Halo Admin Berkah Farm, saya ingin memesan telur segar:%0A%0A` +
+                `• *Produk:* ${est.eggInfo.name}%0A` +
+                `• *Jumlah:* ${est.qty} ${est.unitInfo.label} (± ${est.totalWeightKg.toFixed(1)} Kg / ${est.totalEggs} butir)%0A` +
+                `• *Diskon Grosir:* ${est.discountRate * 100}%25 (${formatRupiah(est.discountAmount)})%0A` +
+                `• *Total Estimasi:* *${formatRupiah(est.finalTotal)}*%0A%0A` +
+                `Mohon info ketersediaan jadwal pengiriman hari ini. Terima kasih!`;
+
+            window.open(`https://wa.me/6281234567890?text=${message}`, '_blank');
+        }
+
+        function processWhatsAppCheckout() {
+            if (cart.length === 0) {
+                showToast('Keranjang masih kosong! Pilih produk terlebih dahulu.');
+                return;
+            }
+
+            const name = document.getElementById('checkout-name').value.trim();
+            const address = document.getElementById('checkout-address').value.trim();
+            const delivery = document.getElementById('checkout-delivery').value;
+
+            if (!name || !address) {
+                showToast('Mohon isi Nama Pemesan dan Alamat Pengiriman.');
+                return;
+            }
+
+            let itemsText = '';
+            let grandTotal = 0;
+            cart.forEach((item, i) => {
+                const sub = item.unitPrice * item.qty;
+                grandTotal += sub;
+                itemsText += `${i + 1}. ${item.name} (x${item.qty}) = ${formatRupiah(sub)}%0A`;
+            });
+
+            const waMessage = `Halo Admin *Berkah Farm*, berikut pesanan telur segar saya:%0A%0A` +
+                `*Detail Pesanan:*%0A${itemsText}%0A` +
+                `*Total Bayar:* *${formatRupiah(grandTotal)}*%0A` +
+                `*Metode Kirim:* ${delivery}%0A%0A` +
+                `*Data Pemesan:*%0A` +
+                `Nama: ${name}%0A` +
+                `Alamat: ${address}%0A%0A` +
+                `Mohon konfirmasi pesanan saya. Terima kasih!`;
+
+            window.open(`https://wa.me/6281234567890?text=${waMessage}`, '_blank');
+        }
+
+        // --- UI HELPERS (DRAWER, MOBILE MENU, FAQ, TOAST) ---
+        function toggleCartDrawer() {
+            const drawer = document.getElementById('cart-drawer');
+            const overlay = document.getElementById('cart-overlay');
+            const isClosed = drawer.classList.contains('translate-x-full');
+
+            if (isClosed) {
+                drawer.classList.remove('translate-x-full');
+                overlay.classList.remove('hidden');
+            } else {
+                drawer.classList.add('translate-x-full');
+                overlay.classList.add('hidden');
+            }
+        }
+
+        function toggleMobileMenu() {
+            document.getElementById('mobile-menu').classList.toggle('hidden');
+        }
+
+        function toggleFaq(index) {
+            const contents = document.querySelectorAll('.faq-content');
+            const icons = document.querySelectorAll('.faq-icon');
+            contents.forEach((el, i) => {
+                if (i === index) {
+                    el.classList.toggle('hidden');
+                    icons[i].classList.toggle('rotate-180');
+                } else {
+                    el.classList.add('hidden');
+                    icons[i].classList.remove('rotate-180');
+                }
+            });
+        }
+
+        function submitQuickContact(e) {
+            e.preventDefault();
+            const name = document.getElementById('contact-name').value;
+            const phone = document.getElementById('contact-phone').value;
+            const msg = document.getElementById('contact-msg').value;
+
+            const waText = `Halo Berkah Farm, saya *${name}* (${phone}).%0A%0A${msg}`;
+            showToast('Mengarahkan ke WhatsApp Admin Kandang...');
+            setTimeout(() => {
+                window.open(`https://wa.me/6281234567890?text=${waText}`, '_blank');
+                e.target.reset();
+            }, 600);
+        }
+
+        let toastTimeout;
+        function showToast(msg) {
+            const box = document.getElementById('toast-box');
+            document.getElementById('toast-message').textContent = msg;
+            box.classList.remove('translate-y-24', 'opacity-0');
+            clearTimeout(toastTimeout);
+            toastTimeout = setTimeout(() => {
+                box.classList.add('translate-y-24', 'opacity-0');
+            }, 3000);
+        }
+
+        // --- INITIALIZE ON LOAD ---
+        window.addEventListener('DOMContentLoaded', () => {
+            renderProducts('all');
+            updateProductionView('all');
+            recalculateEstimate();
+            updateCartUI();
+            lucide.createIcons();
+        });
+    </script>
+</body>
+
+</html>
